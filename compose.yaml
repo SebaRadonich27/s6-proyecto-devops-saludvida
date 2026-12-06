@@ -1,0 +1,54 @@
+
+services:
+  # Servicio de API con Python y Flask
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: saludvida-api
+    restart: unless-stopped
+    expose:
+      - "5000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      PYTHONUNBUFFERED: "1"
+    networks:
+      - saludvida-net
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # Servicio frontend con Nginx
+  web:
+    image: nginx:alpine
+    container_name: saludvida-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./config/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - saludvida-net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q --spider http://127.0.0.1/ || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+# Red interna de comunicación
+networks:
+  saludvida-net:
+    driver: bridge
