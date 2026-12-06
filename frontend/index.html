@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaludVida | Gestión Documental</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>SaludVida</h1>
+        <p>Sistema de Gestión de Documentos Administrativos</p>
+    </header>
+
+    <main>
+        <section class="bienvenida">
+            <h2>Portal de Documentos</h2>
+            <p>Consulta el catálogo de documentos administrativos disponibles.</p>
+            <span id="estado-api">Conectando con el servidor...</span>
+        </section>
+
+        <section class="documentos">
+            <h2>Catálogo de documentos</h2>
+
+            <div id="lista-documentos">
+                <p>Cargando documentos...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SaludVida - Proyecto académico DevOps</p>
+    </footer>
+
+    <script>
+        async function cargarDocumentos() {
+            const estado = document.getElementById("estado-api");
+            const lista = document.getElementById("lista-documentos");
+
+            try {
+                const respuesta = await fetch("/api/documentos");
+
+                if (!respuesta.ok) {
+                    throw new Error("Error al consultar la API");
+                }
+
+                const datos = await respuesta.json();
+
+                estado.textContent = "API conectada correctamente";
+
+                lista.innerHTML = datos.documentos.map(doc => `
+                    <article class="documento">
+                        <h3>${doc.nombre}</h3>
+                        <p>Categoría: ${doc.categoria}</p>
+                        <p>Formato: ${doc.formato}</p>
+                        <p>Estado: ${doc.estado}</p>
+                    </article>
+                `).join("");
+
+            } catch (error) {
+                estado.textContent = "No se pudo conectar con la API";
+                lista.textContent = "No fue posible cargar los documentos.";
+            }
+        }
+
+        cargarDocumentos();
+    </script>
+
+</body>
+</html>

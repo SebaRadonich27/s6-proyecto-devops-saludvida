@@ -1,0 +1,93 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #1261a0;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #1261a0;
+    margin-bottom: 15px;
+}
+
+#estado-api {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background-color: #e5f5e9;
+    color: #247a3c;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.documento {
+    border: 1px solid #dce3ea;
+    border-left: 5px solid #1261a0;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+}
+
+.documento h3 {
+    color: #1261a0;
+    margin-bottom: 10px;
+}
+
+.documento p {
+    margin-bottom: 5px;
+}
+
+footer {
+    background-color: #1261a0;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
